@@ -304,7 +304,14 @@ def bonanza():
 
 def familiar():
     try:
-        soup = BeautifulSoup(requests.get("https://www.familiar.com.py/", timeout=10).text, 'html.parser')
+        soup = BeautifulSoup(
+            requests.get(
+                "https://www.familiar.com.py/",
+                timeout=10,
+                headers={"user-agent": "Mozilla/5.0"},
+            ).text,
+            "html.parser",
+        )
 
         compra = soup.findAll(class_='content-item flex-between horizontal-between')[2].findAll(class_='text-m')[1].get_text()
         venta = soup.findAll(class_='content-item flex-between horizontal-between')[3].findAll(class_='text-m')[1].get_text()
