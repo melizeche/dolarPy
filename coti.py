@@ -310,7 +310,7 @@ def familiar():
                 "https://www.familiar.com.py/",
                 timeout=10,
                 headers={"user-agent": "Mozilla/5.0"},
-                proxies={"https": os.environ.get("FAMILIAR_PROXY")},
+                proxies={"https": os.environ.get("ALL_PROXY")},
             ).text,
             "html.parser",
         )
