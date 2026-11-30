@@ -2,6 +2,7 @@
 # -*- encoding: utf-8 -*-
 import cloudscraper
 import json
+import os
 import requests
 import traceback
 import urllib3
@@ -309,6 +310,7 @@ def familiar():
                 "https://www.familiar.com.py/",
                 timeout=10,
                 headers={"user-agent": "Mozilla/5.0"},
+                proxies={"https": os.environ.get("FAMILIAR_PROXY")},
             ).text,
             "html.parser",
         )
